@@ -1,98 +1,90 @@
 # SolarApp Showcase
 
-Eine **rein lokale Offline-Demo-App** für Android, die eine moderne Solar-Monitoring-Oberfläche mit Jetpack Compose, Material 3 und Custom Canvas Charts präsentiert.
+[![Android CI](https://github.com/eule1403/solarapp-showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/eule1403/solarapp-showcase/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+Eine lokale Offline-Demo-App für Android, die eine moderne Solar-Monitoring-Oberfläche mit **Jetpack Compose**, **Material 3** und **Custom Canvas Charts** präsentiert.
 
 ## 🎯 Zweck
 
-Diese App ist ein **Showcase-Projekt** für GitHub – sie zeigt UI/UX-Best-Practices, Chart-Rendering und Widget-Integration für eine fiktive 800-Wp-Solaranlage in London. **Keine echte Hardware oder externe APIs sind erforderlich.**
+Dieses Showcase-Projekt demonstriert UI/UX-Konzepte, performantes Canvas-Rendering und Homescreen-Widgets anhand einer simulierten **800-Wp-Solaranlage** in London. Die App läuft vollständig autark ohne externe APIs oder zusätzliche Konfiguration.
 
 ## ✨ Features
 
-- **Jetpack Compose UI** mit Material 3 Design
-- **Custom Canvas Charts** für Tagesverlauf, Monats- und Jahreshistorie
-- **Glance App Widget** mit Offline-Refresh über WorkManager
-- **Offline-Demo-Modus**: Alle Daten werden lokal generiert
-- **Dark/Light Theme** mit automatischer Farbpaletten-Anpassung
-- **Lokale Sonnenauf-/Sonnenuntergangsberechnung** (NOAA-Algorithmus)
-- **Touch-Scrubbing** in Charts mit haptischem Feedback
-- **Vollbild-Landschafts-Modus** für detaillierte Chart-Ansicht
+- **Jetpack Compose UI** im Material-3-Design mit dynamischer Hell-/Dunkel-Farbpalette
+- **Custom Canvas Charts** für Tagesverlauf, Monats- und Jahreshistorie inklusive Touch-Scrubbing und haptischem Feedback
+- **Vollbild-Landschaftsmodus** für detaillierte Verlaufs- und Prognoseanalysen
+- **Glance App Widget** mit Offline-Aktualisierung über `WorkManager`
+- **Astronomische Tageslicht-Berechnung** (NOAA-Algorithmus für Sonnenauf- und Sonnenuntergang)
+- **Lokaler Demo-Datengenerator** mit realistischen Tages-, Monats- und Jahreskurven
+
+## 🏗 Architektur & Testbarkeit
+
+- **MVVM & Unidirectional Data Flow:** `SolarViewModel` stellt den gesamten UI-Zustand über reaktive `StateFlow`-Streams bereit.
+- **Entkoppelte Kernlogik:** Chart-Skalierung, Kurven-Interpolation, Ersparnisberechnung, Status-Katalog und Widget-Layout-Entscheidungen sind in reinem Kotlin ohne Android-Framework-Abhängigkeiten umgesetzt und dadurch direkt per JUnit testbar.
 
 ## 🛠 Tech-Stack
 
-- **Kotlin** (JDK 21)
-- **Jetpack Compose** + Material 3 Expressive
-- **Glance** für App Widgets
-- **Coroutines** + Flow
-- **WorkManager** für Widget-Updates
-- **Custom Canvas Drawing** für performante Charts
-- **JUnit** für Unit-Tests
+- **Sprache & Runtime:** Kotlin, JDK 21
+- **UI & Design:** Jetpack Compose, Material 3, Custom Canvas Drawing
+- **Homescreen-Widget:** Jetpack Glance, WorkManager
+- **Asynchronität:** Kotlin Coroutines & Flow
+- **Tests & CI:** JUnit 4, GitHub Actions
 
-## 📦 Build-Anforderungen
+## 📦 Build & Installation
 
-- **JDK 21**
-- **Android Gradle Plugin 9.2+**
-- **minSdk 33** (Android 13+)
-- **targetSdk 36** (Android 15)
-
-## 🚀 Installation
+- **JDK:** 21
+- **Android Gradle Plugin:** 9.2+
+- **minSdk:** 33 (Android 13+)
+- **targetSdk:** 36 (Android 16)
 
 ```bash
 ./gradlew testDebugUnitTest assembleDebug --max-workers=2
 ```
 
-Die App benötigt **keine `local.properties`** oder Netzwerk-Tokens – der Demo-Modus läuft vollständig offline.
+Die App ist nach dem Klonen ohne API-Keys oder zusätzliche Konfigurationsdateien direkt baubar und lauffähig.
 
 ## 📊 Demo-Daten
 
-Alle Daten stammen aus `DemoSolarRepository.kt`:
+Alle angezeigten Werte stammen aus `DemoSolarRepository.kt`:
 
 - **Nennleistung:** 800 Wp
 - **Tagesziel:** 2000 Wh (Referenzlinie im Chart)
-- **Standort:** London (51.5074° N, 0.1278° W, Zeitzone `Europe/London`)
-- **Tagesverlauf:** Realistische Sinus-Kurve mit 5-Minuten-Auflösung
-- **Prognose:** 1-Stunden-Auflösung ohne Anbieter-Namen
-- **Monats-/Jahreshistorie:** Frei erfundene Beispielwerte
-- **Netz-Daten:** Statische Demo-Werte (230.2 V, 50.00 Hz)
-- **Status-Codes:** Generische Demo-Stati (z. B. `S01 – Normalbetrieb`, `I02 – Leistungsbegrenzung`)
+- **Standort & Zeitzone:** London (`51.5074° N, 0.1278° W`, `Europe/London`)
+- **Tagesverlauf:** Simulierte Leistungskurve in 5-Minuten-Auflösung
+- **Ertragsprognose:** Synthetische 1-Stunden-Prognosekurve
+- **Historie:** Beispielhafte Monats- und Jahreserträge
+- **Netz-Referenzwerte:** `230.2 V` Netzspannung, `50.00 Hz` Netzfrequenz
+- **Status-Katalog:** Generische Demo-Status (z. B. `S01` – Normalbetrieb, `I02` – Leistungsbegrenzung)
 
 ## 🧪 Unit-Tests
 
 ```bash
-./gradlew testDebugUnitTest
+./gradlew testDebugUnitTest --max-workers=2
 ```
 
-Getestet werden:
-
-- `SolarCalculator` (London-Koordinaten, `Europe/London`)
-- `ChartAxisScaler`
-- `DemoSolarRepository`
-- `MetricPopupCalculator`
+Abgedeckt sind unter anderem `SolarCalculator`, `ChartAxisScaler`, `SolarForecastCurve`, `MetricPopupCalculator`, `SavingsCalculator`, `SolarWidgetLogic` und `SystemStatus`.
 
 ## 📁 Projekt-Struktur
 
-```
+```text
 io.github.solarappshowcase.app/
-├── data/local/           # DemoSolarRepository, Cache
-├── domain/model/         # SolarDashboardData, StatusCatalog
-├── domain/usecase/       # SolarCalculator, SavingsCalculator
-├── presentation/         # SolarViewModel, SolarUiState
-├── ui/components/        # Charts, MetricCards, Hero
-├── ui/screens/           # DashboardScreen, Settings
-├── ui/theme/             # Material 3 Farbpaletten
-├── util/                 # TimeUtils (London), FormatUtils
-└── widget/               # SolarWidget, WorkManager-Refresh
+├── data/local/           # DemoSolarRepository, JSON-Cache
+├── domain/model/         # SolarDashboardData, StatusCatalog, SystemStatus
+├── domain/usecase/       # SolarCalculator, SavingsCalculator, MetricPopupCalculator
+├── presentation/         # SolarViewModel, SolarUiState, RefreshPolicy
+├── ui/components/        # Canvas-Charts, MetricCards, Hero-Szene
+├── ui/screens/           # DashboardScreen, NightScreen, SettingsBottomSheet
+├── ui/theme/             # Material-3-Farbpaletten, Typografie, Shapes
+├── util/                 # TimeUtils (Europe/London), FormatUtils, Notifications
+└── widget/               # Glance-Widget, WorkManager-Refresh
 ```
 
-## 🌍 Internationalisierung
+## 🌍 Lokalisierung & Zeitzone
 
-- **Standard-Sprache:** Deutsch
+- **Sprache:** Deutsch (`de`)
 - **Zeitzone:** `Europe/London`
-- **Locale-Filter:** `de`, `en`
 
 ## 📄 Lizenz
 
-Dieses Projekt ist Open Source und dient als öffentliches Showcase für UI/UX-Techniken in Jetpack Compose.
-
----
-
-**Hinweis:** Diese App enthält keine echten Daten und stellt keine Verbindung zu realen Solar-Anlagen, Servern oder APIs her.
+Dieses Projekt steht unter der [MIT-Lizenz](LICENSE).
