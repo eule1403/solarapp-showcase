@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">SolarApp Showcase</string>
+    <string name="made_with_love_footer">Demo-App für GitHub · Open Source</string>
+    <string name="open_author_github_label">GitHub-Repository öffnen</string>
+</resources>
